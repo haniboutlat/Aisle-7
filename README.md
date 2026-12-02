@@ -13,6 +13,8 @@ Aisle 7 is a shopping web app that helps customers find products quickly and nav
 - 🗺️ Generate an efficient shopping route
 - 🎨 Adjust the route line colour for visibility
 - 💛 Browse saved favourites in their own section
+- ⚙️ Set the app language, display currency, and route distance units
+- 💱 Convert displayed prices using fixed demo rates (not live exchange rates)
 
 ## Tech Stack
 
@@ -22,15 +24,16 @@ Aisle 7 is a shopping web app that helps customers find products quickly and nav
 
 ## Getting Started
 
-1. Clone the repository.
-2. Open `index.html` in your browser.
+1. Clone the repository and open its folder in a terminal.
+2. Run `python -m http.server 8000`.
+3. Visit `http://localhost:8000` in your browser.
 
 ## Demo account
 
-- Username: `admin`
-- Password: `admin123`
+- Username: `hani`
+- Password: `password`
 
-This static demo validates credentials in browser JavaScript and stores demo data in local storage. It is not secure authentication and must not be used to protect real accounts or data.
+You can also create a demo account from the Sign up button. Accounts and passwords are stored in this browser's local storage for demonstration only. This is not secure authentication; do not use a real or reused password.
 
 ## Project Status
 

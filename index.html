@@ -1,56 +1,147 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7f4">
-    <meta name="description" content="Plan a faster supermarket trip with Aisle 7.">
-    <title>Aisle 7 — Your smarter shop starts here</title>
+    <meta name="description" content="Plan a faster supermarket trip with Aisle 7." data-i18n-content="Plan a faster supermarket trip with Aisle 7.">
+    <title data-i18n="Aisle 7 — Your smarter shop starts here">Aisle 7 — Your smarter shop starts here</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=7">
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Aisle 7 home">
+      <a class="brand" href="#" aria-label="Aisle 7 home" data-i18n-aria-label="Aisle 7 home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>Aisle<span class="brand-seven">7</span></span>
       </a>
       <div class="topbar-actions">
+        <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Settings" data-i18n-aria-label="Settings" aria-expanded="false" aria-controls="settings-page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"></path><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"></path></svg>
+          <span data-i18n="Settings">Settings</span>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
           <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
           <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           <span id="theme-label">Dark mode</span>
         </button>
-        <div class="topbar-right hidden" id="planner-header">
-          <span class="open-status"><span class="status-dot"></span> Store open</span>
-          <div class="user-chip hidden" id="user-chip">
-            <div class="user-button" id="user-button">
-              <span class="avatar" id="user-avatar" aria-label="Current user">G</span>
-              <span id="user-name">Guest</span>
-            </div>
-            <button class="text-button text-button-inline" id="logout-button" type="button">Log out</button>
+        <div class="account-actions" id="account-actions">
+          <button class="account-button account-login-button" id="login-button" type="button" data-i18n="Log in">Log in</button>
+          <button class="account-button account-signup-button" id="signup-button" type="button" data-i18n="Sign up">Sign up</button>
+        </div>
+        <div class="user-chip hidden" id="user-chip">
+          <div class="user-button" id="user-button">
+            <span class="avatar" id="user-avatar" aria-label="Current user" data-i18n-aria-label="Current user">G</span>
+            <span id="user-name">Guest</span>
           </div>
-          <button class="primary-button small-button" id="login-button" type="button">Log in</button>
+          <button class="text-button text-button-inline" id="logout-button" type="button" data-i18n="Log out">Log out</button>
+        </div>
+        <div class="topbar-right hidden" id="planner-header">
+          <span class="open-status"><span class="status-dot"></span> <span data-i18n="Store open">Store open</span></span>
         </div>
       </div>
     </header>
 
+    <main class="settings-page hidden" id="settings-page">
+      <div class="settings-shell">
+        <div class="settings-heading">
+          <div>
+            <p class="eyebrow" data-i18n="YOUR PREFERENCES">YOUR PREFERENCES</p>
+            <h1 id="settings-title" tabindex="-1" data-i18n="Settings">Settings</h1>
+            <p class="settings-intro" data-i18n="Set your language, currency, and route distance.">Set your language, currency, and route distance.</p>
+          </div>
+          <button class="settings-back" id="settings-back" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6M7 10h10"></path></svg>
+            <span data-i18n="Back to shopping">Back to shopping</span>
+          </button>
+        </div>
+        <div class="settings-groups">
+          <section class="settings-card" aria-labelledby="language-setting-title">
+            <div class="settings-card-heading">
+              <span class="settings-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"></path></svg>
+              </span>
+              <div><h2 id="language-setting-title" data-i18n="Language">Language</h2><p data-i18n="Choose the language used across the app.">Choose the language used across the app.</p></div>
+            </div>
+            <div class="language-picker" id="language-picker">
+              <span class="sr-only" id="language-label" data-i18n="Language">Language</span>
+              <span class="sr-only" id="language-current">English</span>
+              <button class="language-trigger" id="language-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu" aria-labelledby="language-label language-current">
+                <svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>
+                <span class="language-current-name" id="language-current-name" aria-hidden="true">English</span>
+                <span class="language-current-code" id="language-current-code" aria-hidden="true">EN</span>
+                <svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+              </button>
+              <div class="language-menu hidden" id="language-menu">
+                <p class="language-menu-title" id="language-menu-title" data-i18n="Choose language">Choose language</p>
+                <div class="language-menu-options" role="menu" aria-labelledby="language-menu-title">
+                  <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="nl">
+                    <span class="language-option-code" aria-hidden="true">NL</span><span class="language-option-name" lang="nl">Nederlands</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"></path></svg>
+                  </button>
+                  <button class="language-option" type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-language="en">
+                    <span class="language-option-code" aria-hidden="true">EN</span><span class="language-option-name" lang="en">English</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"></path></svg>
+                  </button>
+                  <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="ar">
+                    <span class="language-option-code" aria-hidden="true">AR</span><span class="language-option-name" lang="ar">العربية</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"></path></svg>
+                  </button>
+                  <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="pl">
+                    <span class="language-option-code" aria-hidden="true">PL</span><span class="language-option-name" lang="pl">Polski</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="settings-card" aria-labelledby="currency-setting-title">
+            <div class="settings-card-heading">
+              <span class="settings-card-icon" aria-hidden="true"><span>$</span></span>
+              <div><h2 id="currency-setting-title" data-i18n="Currency">Currency</h2><p data-i18n="Choose how product prices and totals are displayed.">Choose how product prices and totals are displayed.</p></div>
+            </div>
+            <fieldset class="settings-choices currency-choices" id="currency-options">
+              <legend class="sr-only" data-i18n="Currency">Currency</legend>
+              <label class="settings-choice"><input type="radio" name="currency" value="EUR"><span><strong>EUR</strong><small data-i18n="Euro">Euro</small><b aria-hidden="true">€</b></span></label>
+              <label class="settings-choice"><input type="radio" name="currency" value="USD"><span><strong>USD</strong><small data-i18n="US dollar">US dollar</small><b aria-hidden="true">$</b></span></label>
+              <label class="settings-choice"><input type="radio" name="currency" value="GBP"><span><strong>GBP</strong><small data-i18n="British pound">British pound</small><b aria-hidden="true">£</b></span></label>
+              <label class="settings-choice"><input type="radio" name="currency" value="PLN"><span><strong>PLN</strong><small data-i18n="Polish złoty">Polish złoty</small><b aria-hidden="true">zł</b></span></label>
+            </fieldset>
+            <p class="settings-note" data-i18n="Fixed demo rates (not live): 1 USD = 0.92 EUR, 0.79 GBP, 3.95 PLN.">Fixed demo rates (not live): 1 USD = 0.92 EUR, 0.79 GBP, 3.95 PLN.</p>
+          </section>
+          <section class="settings-card" aria-labelledby="distance-setting-title">
+            <div class="settings-card-heading">
+              <span class="settings-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 7h18v10H3zM7 7v4m4-4v2m4-2v4m4-4v2"></path></svg>
+              </span>
+              <div><h2 id="distance-setting-title" data-i18n="Route distance">Route distance</h2><p data-i18n="Choose the unit used for your route estimate.">Choose the unit used for your route estimate.</p></div>
+            </div>
+            <fieldset class="settings-choices distance-choices" id="distance-options">
+              <legend class="sr-only" data-i18n="Route distance">Route distance</legend>
+              <label class="settings-choice"><input type="radio" name="distance-unit" value="m"><span><strong data-i18n="Meters">Meters</strong><small>m</small></span></label>
+              <label class="settings-choice"><input type="radio" name="distance-unit" value="ft"><span><strong data-i18n="Feet">Feet</strong><small>ft</small></span></label>
+            </fieldset>
+          </section>
+        </div>
+      </div>
+    </main>
+
     <main class="store-entry" id="store-entry">
       <div class="entry-content">
-        <span class="entry-kicker">LET’S GET YOU THERE</span>
-        <h1>Where are you shopping today?</h1>
-        <p class="entry-intro">Scan your store’s QR code or choose a store to start planning your trip.</p>
+        <span class="entry-kicker" data-i18n="LET’S GET YOU THERE">LET’S GET YOU THERE</span>
+        <h1 data-i18n="Where are you shopping today?">Where are you shopping today?</h1>
+        <p class="entry-intro" data-i18n="Scan your store’s QR code or choose a store to start planning your trip.">Scan your store’s QR code or choose a store to start planning your trip.</p>
         <button class="scan-card" id="open-scanner" type="button">
           <span class="scan-icon" aria-hidden="true">
             <svg viewBox="0 0 32 32"><path d="M4 11V5h7M21 5h7v6M28 21v6h-7M11 27H4v-6M5 16h22M10 13v6m4-6v6m5-6v6m4-6v6"/></svg>
           </span>
-          <span class="scan-copy"><strong>Scan store QR code</strong><span>Point your camera at the code in store</span></span>
+          <span class="scan-copy"><strong data-i18n="Scan store QR code">Scan store QR code</strong><span data-i18n="Point your camera at the code in store">Point your camera at the code in store</span></span>
           <span class="entry-arrow" aria-hidden="true">›</span>
         </button>
-        <div class="entry-divider"><span></span><small>OR CHOOSE A STORE</small><span></span></div>
+        <div class="entry-divider"><span></span><small data-i18n="OR CHOOSE A STORE">OR CHOOSE A STORE</small><span></span></div>
         <button class="store-option" id="choose-store" type="button">
           <span class="entry-store-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
@@ -58,23 +149,23 @@
           <span class="scan-copy"><strong>Albert Heijn Kiel</strong><span>Sint-Bernardsesteenweg 143</span></span>
           <span class="entry-arrow" aria-hidden="true">›</span>
         </button>
-        <p class="demo-note"><span aria-hidden="true">✳</span> Demo store · Product availability is illustrative</p>
+        <p class="demo-note"><span aria-hidden="true">✳</span> <span data-i18n="Demo store · Product availability is illustrative">Demo store · Product availability is illustrative</span></p>
       </div>
     </main>
 
     <main class="page-shell hidden" id="planner-app">
       <section class="welcome-row">
         <div>
-          <p class="eyebrow">YOUR SMARTER SHOP STARTS HERE</p>
-          <h1>Good morning, shopper <span aria-hidden="true">✳</span></h1>
-          <p class="welcome-copy">Build your list. We’ll find the quickest way around.</p>
+          <p class="eyebrow" data-i18n="YOUR SMARTER SHOP STARTS HERE">YOUR SMARTER SHOP STARTS HERE</p>
+          <h1><span data-i18n="Good morning, shopper">Good morning, shopper</span> <span aria-hidden="true">✳</span></h1>
+          <p class="welcome-copy" data-i18n="Build your list. We’ll find the quickest way around.">Build your list. We’ll find the quickest way around.</p>
         </div>
         <div class="store-picker">
           <span class="store-pin" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
           </span>
-          <div class="store-picker-copy"><span class="field-label">SHOPPING AT</span><button class="store-picker-trigger" id="store-picker-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="store-options"><span>Albert Heijn Kiel</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div>
-          <div class="store-options hidden" id="store-options" role="menu" aria-label="Choose a store">
+          <div class="store-picker-copy"><span class="field-label" data-i18n="SHOPPING AT">SHOPPING AT</span><button class="store-picker-trigger" id="store-picker-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="store-options"><span>Albert Heijn Kiel</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div>
+          <div class="store-options hidden" id="store-options" role="menu" aria-label="Choose a store" data-i18n-aria-label="Choose a store">
             <button class="store-option-item" id="store-option-ah-kiel" type="button" role="menuitemradio" aria-checked="true">
               <span class="store-option-copy"><strong>Albert Heijn Kiel</strong><small>Sint-Bernardsesteenweg 143</small></span>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3.2 3.2L15 6.5"/></svg>
@@ -83,65 +174,65 @@
         </div>
       </section>
 
-      <section class="workspace" aria-label="Shopping planner">
+      <section class="workspace" aria-label="Shopping planner" data-i18n-aria-label="Shopping planner">
         <aside class="left-column">
           <section class="panel catalog-panel mobile-tab-panel" id="panel-shop" role="tabpanel" aria-labelledby="tab-shop" data-mobile-tab="shop">
             <div class="panel-heading">
               <div>
-                <span class="section-kicker">THE GOOD STUFF</span>
-                <h2>Find your items</h2>
+                <span class="section-kicker" data-i18n="THE GOOD STUFF">THE GOOD STUFF</span>
+                <h2 data-i18n="Find your items">Find your items</h2>
               </div>
-              <span class="catalog-count" id="catalog-count">20 items</span>
+              <span class="catalog-count" id="catalog-count"></span>
             </div>
             <label class="search-box">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
-              <input id="product-search" type="search" placeholder="Search products..." autocomplete="off">
+              <input id="product-search" type="search" placeholder="Search products..." data-i18n-placeholder="Search products..." autocomplete="off">
               <kbd>/</kbd>
             </label>
-            <div class="category-tabs" id="category-tabs" aria-label="Filter products"></div>
+            <div class="category-tabs" id="category-tabs" aria-label="Filter products" data-i18n-aria-label="Filter products"></div>
             <div class="product-list" id="product-list" aria-live="polite"></div>
-            <p class="no-results hidden" id="no-results">No products found. Try a different search.</p>
+            <p class="no-results hidden" id="no-results" data-i18n="No products found. Try a different search.">No products found. Try a different search.</p>
           </section>
 
           <section class="panel favorites-panel mobile-tab-panel" id="panel-favorites" role="tabpanel" aria-labelledby="tab-favorites" data-mobile-tab="favorites">
             <div class="favorites-panel-heading">
               <div>
-                <span class="section-kicker">YOUR GO-TO PICKS</span>
-                <h2>Favourite items <span class="count-bubble" id="favorites-count">0</span></h2>
-                <p>Keep the things you buy often close at hand.</p>
+                <span class="section-kicker" data-i18n="YOUR GO-TO PICKS">YOUR GO-TO PICKS</span>
+                <h2><span data-i18n="Favourite items">Favourite items</span> <span class="count-bubble" id="favorites-count">0</span></h2>
+                <p data-i18n="Keep the things you buy often close at hand.">Keep the things you buy often close at hand.</p>
               </div>
-              <button class="text-button browse-products-button" id="browse-products" type="button">Browse products</button>
+              <button class="text-button browse-products-button" id="browse-products" type="button" data-i18n="Browse products">Browse products</button>
             </div>
             <label class="search-box favorites-search-box">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
-              <input id="favorites-search" type="search" placeholder="Find a favourite..." aria-label="Search favourite products" autocomplete="off">
+              <input id="favorites-search" type="search" placeholder="Find a favourite..." aria-label="Search favourite products" data-i18n-placeholder="Find a favourite..." data-i18n-aria-label="Search favourite products" autocomplete="off">
             </label>
             <div class="favorites-items" id="favorites-items" aria-live="polite"></div>
             <div class="favorites-empty-state" id="favorites-empty-state">
               <span class="favorites-empty-icon" aria-hidden="true">♡</span>
-              <h3 id="favorites-empty-title">Your favourites live here</h3>
-              <p id="favorites-empty-copy">Tap the heart beside a product to save it for your next shop.</p>
-              <button class="primary-button" id="empty-browse-products" type="button">Find products</button>
+              <h3 id="favorites-empty-title" data-i18n="Your favourites live here">Your favourites live here</h3>
+              <p id="favorites-empty-copy" data-i18n="Tap the heart beside a product to save it for your next shop.">Tap the heart beside a product to save it for your next shop.</p>
+              <button class="primary-button" id="empty-browse-products" type="button" data-i18n="Find products">Find products</button>
             </div>
           </section>
 
           <section class="panel list-panel mobile-tab-panel" id="panel-list" role="tabpanel" aria-labelledby="tab-list" data-mobile-tab="list">
             <div class="list-heading">
               <div>
-                <span class="section-kicker">READY WHEN YOU ARE</span>
-                <h2>Your shopping list <span class="count-bubble" id="list-count">0</span></h2>
+                <span class="section-kicker" data-i18n="READY WHEN YOU ARE">READY WHEN YOU ARE</span>
+                <h2><span data-i18n="Your shopping list">Your shopping list</span> <span class="count-bubble" id="list-count">0</span></h2>
               </div>
-              <button class="text-button hidden" id="clear-list" type="button">Clear all</button>
+              <button class="text-button hidden" id="clear-list" type="button" data-i18n="Clear all">Clear all</button>
             </div>
             <div class="recommendations-panel hidden" id="recommendations-panel" aria-live="polite"></div>
             <div class="shopping-items" id="shopping-items"></div>
             <div class="empty-list" id="empty-list">
-              <p>Your list is looking a little light.</p>
-              <span>Add a few favorites to plan your route.</span>
+              <p data-i18n="Your list is looking a little light.">Your list is looking a little light.</p>
+              <span data-i18n="Add a few favourites to plan your route.">Add a few favourites to plan your route.</span>
             </div>
             <div class="list-total hidden" id="list-total"></div>
             <button class="list-add-items" id="add-list-items" type="button">
-              <span aria-hidden="true">+</span> Add items
+              <span aria-hidden="true">+</span> <span data-i18n="Add items">Add items</span>
             </button>
           </section>
         </aside>
@@ -149,118 +240,153 @@
         <section class="panel map-panel mobile-tab-panel" id="panel-route" role="tabpanel" aria-labelledby="tab-route" data-mobile-tab="route">
           <div class="map-heading">
             <div>
-              <span class="section-kicker">ALBERT HEIJN · KIEL</span>
-              <h2 id="map-title">Your shopping route</h2>
-              <p>Follow your stops from entrance to checkout.</p>
+              <span class="section-kicker" data-i18n="ALBERT HEIJN · KIEL">ALBERT HEIJN · KIEL</span>
+              <h2 id="map-title" data-i18n="Your shopping route">Your shopping route</h2>
+              <p data-i18n="Follow your stops from entrance to checkout.">Follow your stops from entrance to checkout.</p>
             </div>
             <div class="map-heading-actions">
-              <label class="route-color-control" for="route-color">
-                <span>ROUTE COLOUR</span>
-                <input id="route-color" type="color" value="#d9480f" aria-label="Choose route line colour">
-              </label>
-              <span class="map-live"><span></span> LIVE MAP</span>
+              <div class="route-color-picker">
+                <button class="route-color-trigger" id="route-color-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="route-color-popover">
+                  <span class="route-color-preview" id="route-color-preview" aria-hidden="true"></span>
+                  <span class="route-color-trigger-copy"><span data-i18n="Route colour">Route colour</span><strong id="route-color-name">Orange</strong></span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                </button>
+                <div class="route-color-popover hidden" id="route-color-popover" role="dialog" aria-label="Choose route colour" data-i18n-aria-label="Choose route colour">
+                  <div class="route-color-popover-heading">
+                    <div><strong data-i18n="Route colour">Route colour</strong><span data-i18n="Choose a preset colour">Choose a preset colour</span></div>
+                    <button class="route-color-close" id="route-color-close" type="button" aria-label="Close colour picker" data-i18n-aria-label="Close colour picker">×</button>
+                  </div>
+                  <div class="route-color-swatches" role="group" aria-label="Preset route colours" data-i18n-aria-label="Preset route colours">
+                    <button class="route-color-swatch" type="button" data-route-color="#D9480F" data-color-name="Orange" aria-label="Orange" data-i18n-aria-label="Orange" aria-pressed="false"></button>
+                    <button class="route-color-swatch" type="button" data-route-color="#2563EB" data-color-name="Blue" aria-label="Blue" data-i18n-aria-label="Blue" aria-pressed="false"></button>
+                    <button class="route-color-swatch" type="button" data-route-color="#16803C" data-color-name="Green" aria-label="Green" data-i18n-aria-label="Green" aria-pressed="false"></button>
+                    <button class="route-color-swatch" type="button" data-route-color="#7C3AED" data-color-name="Purple" aria-label="Purple" data-i18n-aria-label="Purple" aria-pressed="false"></button>
+                    <button class="route-color-swatch" type="button" data-route-color="#DC2626" data-color-name="Red" aria-label="Red" data-i18n-aria-label="Red" aria-pressed="false"></button>
+                    <button class="route-color-swatch" type="button" data-route-color="#DB2777" data-color-name="Pink" aria-label="Pink" data-i18n-aria-label="Pink" aria-pressed="false"></button>
+                    <button class="route-color-swatch" type="button" data-route-color="#334155" data-color-name="Slate" aria-label="Slate" data-i18n-aria-label="Slate" aria-pressed="false"></button>
+                  </div>
+                  <button class="route-color-done" id="route-color-done" type="button" data-i18n="Done">Done</button>
+                </div>
+              </div>
+              <span class="map-live"><span></span> <span data-i18n="LIVE MAP">LIVE MAP</span></span>
             </div>
           </div>
           <div class="map-stats" aria-live="polite">
-            <div class="stat-card"><span class="stat-icon stop-icon" aria-hidden="true">⌖</span><span><strong id="stop-stat">0</strong><small>PRODUCTS</small></span></div>
-            <div class="stat-card"><span class="stat-icon route-icon" aria-hidden="true">↗</span><span><strong id="distance-stat">—</strong><small>EST. WALK</small></span></div>
-            <div class="stat-card"><span class="stat-icon time-icon" aria-hidden="true">◷</span><span><strong id="time-stat">—</strong><small>WALK + PICKUP</small></span></div>
+            <div class="stat-card"><span class="stat-icon stop-icon" aria-hidden="true">⌖</span><span><strong id="stop-stat">0</strong><small data-i18n="PRODUCTS">PRODUCTS</small></span></div>
+            <div class="stat-card"><span class="stat-icon route-icon" aria-hidden="true">↗</span><span><strong id="distance-stat">—</strong><small data-i18n="EST. WALK">EST. WALK</small></span></div>
+            <div class="stat-card"><span class="stat-icon time-icon" aria-hidden="true">◷</span><span><strong id="time-stat">—</strong><small data-i18n="WALK + PICKUP">WALK + PICKUP</small></span></div>
           </div>
           <div class="map-wrap">
-            <img class="map-floorplan" src="Floorplan.png" alt="Floorplan of the Albert Heijn Kiel supermarket">
+            <img class="map-floorplan" src="Floorplan.png" alt="Floorplan of the Albert Heijn Kiel supermarket" data-i18n-alt="Floorplan of the Albert Heijn Kiel supermarket">
             <svg id="store-map" viewBox="0 0 1534 1025" preserveAspectRatio="none" aria-hidden="true"></svg>
             <div class="map-legend">
-              <span><i class="legend-dot"></i> Your items</span>
-              <span><i class="legend-line"></i> Your route</span>
+              <span><i class="legend-dot"></i> <span data-i18n="Your items">Your items</span></span>
+              <span><i class="legend-line"></i> <span data-i18n="Your route">Your route</span></span>
             </div>
           </div>
           <div class="route-section">
             <div class="route-title-row">
               <div>
-                <span class="section-kicker">THE QUICK WAY AROUND</span>
-                <h3>Your route <span id="route-stop-label">· 0 stops</span></h3>
+                <span class="section-kicker" data-i18n="THE QUICK WAY AROUND">THE QUICK WAY AROUND</span>
+                <h3><span data-i18n="Your route">Your route</span> <span id="route-stop-label">· 0 stops</span></h3>
               </div>
-              <span class="route-badge" id="route-badge">Add items to begin</span>
+              <span class="route-badge" id="route-badge" data-i18n="Add items to begin">Add items to begin</span>
             </div>
             <div class="route-stops" id="route-stops"></div>
             <div class="route-empty" id="route-empty">
-              <span aria-hidden="true">↗</span>
-              <p>Your route will appear here.</p>
-              <span>Add products from the catalog to map the quickest trip.</span>
+              <span class="route-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 19V5m0 14h14M5 19l5-5 4 2 5-7"/><circle cx="19" cy="9" r="2"/></svg>
+              </span>
+              <div class="route-empty-copy">
+                <strong data-i18n="Your route is ready to plan">Your route is ready to plan</strong>
+                <span data-i18n="Add products to your list and we’ll map the quickest trip through the store.">Add products to your list and we’ll map the quickest trip through the store.</span>
+              </div>
+              <button class="route-empty-action" id="route-empty-browse" type="button">
+                <span data-i18n="Browse products">Browse products</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+              </button>
             </div>
             <div class="route-footer hidden" id="route-footer">
-              <span>FINISH AT CHECKOUT</span><span class="checkout-mini" aria-hidden="true">▤</span>
+              <span data-i18n="FINISH AT CHECKOUT">FINISH AT CHECKOUT</span><span class="checkout-mini" aria-hidden="true">▤</span>
             </div>
           </div>
         </section>
       </section>
-      <nav class="mobile-tabbar" id="mobile-tabbar" aria-label="Shopping planner tabs" role="tablist">
+      <nav class="mobile-tabbar" id="mobile-tabbar" aria-label="Shopping planner tabs" data-i18n-aria-label="Shopping planner tabs" role="tablist">
         <button class="mobile-tab active" type="button" role="tab" id="tab-shop" aria-controls="panel-shop" aria-selected="true" data-tab="shop">
           <span class="mobile-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.4 12H5.4L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3M8 12v.5m8-.5v.5"/></svg></span>
-          <span>Shop</span>
+          <span data-i18n="Shop">Shop</span>
         </button>
         <button class="mobile-tab" type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" data-tab="list">
           <span class="mobile-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h11v16H5V5h3Z"/><path d="M9 3h6v4H9zM9 12h7m-7 4h7"/></svg></span>
-          <span>List</span>
+          <span data-i18n="List">List</span>
           <span class="mobile-tab-count hidden" id="mobile-list-count">0</span>
         </button>
-        <button class="mobile-tab" type="button" role="tab" id="tab-favorites" aria-controls="panel-favorites" aria-selected="false" data-tab="favorites" aria-label="Favourites">
+        <button class="mobile-tab" type="button" role="tab" id="tab-favorites" aria-controls="panel-favorites" aria-selected="false" data-tab="favorites" aria-label="Favourites" data-i18n-aria-label="Favourites">
           <span class="mobile-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></span>
-          <span>Favourites</span>
+          <span data-i18n="Favourites">Favourites</span>
           <span class="mobile-tab-count hidden" id="mobile-favorites-count">0</span>
         </button>
         <button class="mobile-tab" type="button" role="tab" id="tab-route" aria-controls="panel-route" aria-selected="false" data-tab="route">
           <span class="mobile-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <span>Route</span>
+          <span data-i18n="Route">Route</span>
         </button>
       </nav>
-      <footer class="page-footer"><span>Made for a better kind of grocery run.</span><span>ALBERT HEIJN KIEL · DEMO STORE</span></footer>
+      <footer class="page-footer"><span data-i18n="Made for a better kind of grocery run.">Made for a better kind of grocery run.</span><span data-i18n="ALBERT HEIJN KIEL · DEMO STORE">ALBERT HEIJN KIEL · DEMO STORE</span></footer>
     </main>
 
     <section class="scanner-modal hidden" id="scanner-modal" role="dialog" aria-modal="true" aria-labelledby="scanner-title">
       <div class="scanner-card">
         <div class="scanner-header">
-          <div><span class="entry-kicker">STORE CHECK-IN</span><h2 id="scanner-title">Scan a store QR</h2></div>
-          <button class="scanner-close" id="close-scanner" type="button" aria-label="Close QR scanner">×</button>
+          <div><span class="entry-kicker" data-i18n="STORE CHECK-IN">STORE CHECK-IN</span><h2 id="scanner-title" data-i18n="Scan a store QR">Scan a store QR</h2></div>
+          <button class="scanner-close" id="close-scanner" type="button" aria-label="Close QR scanner" data-i18n-aria-label="Close QR scanner">×</button>
         </div>
         <div class="camera-frame" id="camera-frame">
           <video id="qr-video" muted playsinline></video>
           <div class="camera-placeholder" id="camera-placeholder">
             <span class="camera-scan-icon" aria-hidden="true">⌗</span>
-            <p>Camera preview will appear here</p>
+            <p data-i18n="Camera preview will appear here">Camera preview will appear here</p>
           </div>
           <span class="scan-frame-corner top-left"></span><span class="scan-frame-corner top-right"></span>
           <span class="scan-frame-corner bottom-left"></span><span class="scan-frame-corner bottom-right"></span>
         </div>
-        <p class="scanner-message" id="scanner-message" role="status">Allow camera access to scan the store QR code.</p>
-        <button class="primary-button" id="start-camera" type="button">Allow camera & scan</button>
-        <button class="scanner-fallback" id="scanner-choose-store" type="button">Choose Albert Heijn Kiel instead</button>
+        <p class="scanner-message" id="scanner-message" role="status" data-i18n="Allow camera access to scan the store QR code.">Allow camera access to scan the store QR code.</p>
+        <button class="primary-button" id="start-camera" type="button" data-i18n="Allow camera & scan">Allow camera & scan</button>
+        <button class="scanner-fallback" id="scanner-choose-store" type="button" data-i18n="Choose Albert Heijn Kiel instead">Choose Albert Heijn Kiel instead</button>
       </div>
     </section>
 
     <section class="auth-modal hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
       <div class="auth-card">
         <div class="scanner-header">
-          <div><span class="entry-kicker">DEMO ACCOUNT</span><h2 id="auth-title">Welcome back</h2></div>
-          <button class="scanner-close" id="close-auth" type="button" aria-label="Close account dialog">×</button>
+          <div><span class="entry-kicker" id="auth-kicker" data-i18n="DEMO ACCOUNT">DEMO ACCOUNT</span><h2 id="auth-title" data-i18n="Welcome back">Welcome back</h2></div>
+          <button class="scanner-close" id="close-auth" type="button" aria-label="Close account dialog" data-i18n-aria-label="Close account dialog">×</button>
         </div>
-        <form id="auth-form" class="auth-form">
+        <div class="auth-mode-switch" role="group" aria-label="Account access" data-i18n-aria-label="Account access">
+          <button class="auth-mode-button active" id="auth-login-mode" type="button" aria-pressed="true" data-i18n="Log in">Log in</button>
+          <button class="auth-mode-button" id="auth-signup-mode" type="button" aria-pressed="false" data-i18n="Sign up">Sign up</button>
+        </div>
+        <form id="auth-form" class="auth-form" novalidate>
           <label>
-            <span>Username</span>
-            <input id="auth-username" name="username" type="text" placeholder="Username" autocomplete="username" required>
+            <span data-i18n="Username">Username</span>
+            <input id="auth-username" name="username" type="text" placeholder="Username" data-i18n-placeholder="Username" autocomplete="username" required>
           </label>
           <label>
-            <span>Password</span>
-            <input id="auth-password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+            <span data-i18n="Password">Password</span>
+            <input id="auth-password" name="password" type="password" placeholder="Password" data-i18n-placeholder="Password" autocomplete="current-password" required>
           </label>
-          <button class="primary-button" type="submit" id="auth-submit">Log in</button>
+          <label class="hidden" id="auth-confirm-field">
+            <span data-i18n="Confirm password">Confirm password</span>
+            <input id="auth-confirm-password" name="confirm-password" type="password" placeholder="Confirm password" data-i18n-placeholder="Confirm password" autocomplete="new-password">
+          </label>
+          <button class="primary-button" type="submit" id="auth-submit" data-i18n="Log in">Log in</button>
         </form>
-        <div class="demo-credentials">
-          <span>Demo sign-in</span>
-          <code>Username: admin</code>
-          <code>Password: admin123</code>
+        <div class="demo-credentials" id="demo-credentials">
+          <span data-i18n="Demo sign-in">Demo sign-in</span>
+          <code data-i18n="Username: hani">Username: hani</code>
+          <code data-i18n="Password: password">Password: password</code>
         </div>
-        <p class="demo-security-note">Demo only. This static app cannot securely authenticate users; don't reuse this password.</p>
+        <p class="demo-security-note" data-i18n="Demo only. Passwords are stored in this browser; never use a real password here.">Demo only. Passwords are stored in this browser; never use a real password here.</p>
         <p class="auth-message" id="auth-message" aria-live="polite"></p>
       </div>
     </section>
