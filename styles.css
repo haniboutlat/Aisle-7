@@ -101,7 +101,7 @@ html[dir="rtl"] .language-menu { transform-origin: top right; }
 html[data-theme="dark"] .theme-icon-dark { display: none; }
 html[data-theme="dark"] .theme-icon-light { display: block; }
 .open-status { display: flex; align-items: center; gap: 8px; color: #5d6b61; font-size: 12px; font-weight: 600; }
-.status-dot, .map-live span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #62ae70; box-shadow: 0 0 0 3px #edf7ef; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #62ae70; box-shadow: 0 0 0 3px #edf7ef; }
 .avatar { display: grid; place-items: center; height: 34px; width: 34px; border-radius: 50%; background: #f1eddf; color: #665c3e; font: 700 12px "Manrope", sans-serif; }
 .page-shell { max-width: 1420px; margin: 0 auto; padding: 37px 32px 20px; }
 .welcome-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 27px; }
@@ -255,7 +255,6 @@ kbd { display: grid; place-items: center; height: 19px; min-width: 19px; border:
 .route-color-done { width: 100%; min-height: 34px; margin-top: 12px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font-size: 10px; font-weight: 700; cursor: pointer; transition: background .15s ease; }
 .route-color-done:hover { background: var(--blue-dark); }
 .map-live { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; padding: 6px 8px; border: 1px solid #e7eee8; border-radius: 6px; color: #718078; font-size: 8px; letter-spacing: .8px; font-weight: 700; }
-.map-live span { width: 5px; height: 5px; box-shadow: none; }
 .map-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 13px; }
 .stat-card { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 9px 12px; border: 1px solid #edf0ed; border-radius: 9px; background: #fcfdfc; }
 .stat-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; font-size: 17px; font-weight: 600; }
