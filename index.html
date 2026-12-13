@@ -277,8 +277,19 @@
             <div class="stat-card"><span class="stat-icon time-icon" aria-hidden="true">◷</span><span><strong id="time-stat">—</strong><small data-i18n="WALK + PICKUP">WALK + PICKUP</small></span></div>
           </div>
           <div class="map-wrap">
-            <img class="map-floorplan" src="Floorplan.png" alt="Floorplan of the Albert Heijn Kiel supermarket" data-i18n-alt="Floorplan of the Albert Heijn Kiel supermarket">
-            <svg id="store-map" viewBox="0 0 1534 1025" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="map-viewport" id="map-viewport">
+              <div class="map-content" id="map-content">
+                <img class="map-floorplan" src="Floorplan.png" alt="Floorplan of the Albert Heijn Kiel supermarket" data-i18n-alt="Floorplan of the Albert Heijn Kiel supermarket">
+                <svg id="store-map" viewBox="0 0 1534 1025" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+            </div>
+            <div class="map-controls" aria-label="Map zoom controls" data-i18n-aria-label="Map zoom controls">
+              <button class="map-zoom-button" id="map-zoom-in" type="button" aria-label="Zoom map in" data-i18n-aria-label="Zoom map in">+</button>
+              <button class="map-zoom-button" id="map-zoom-reset" type="button" aria-label="Reset map zoom" data-i18n-aria-label="Reset map zoom">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 1-6.3 4M3.7 3.2v4h4"/></svg>
+              </button>
+              <button class="map-zoom-button" id="map-zoom-out" type="button" aria-label="Zoom map out" data-i18n-aria-label="Zoom map out">−</button>
+            </div>
             <div class="map-legend">
               <span><i class="legend-dot"></i> <span data-i18n="Your items">Your items</span></span>
               <span><i class="legend-line"></i> <span data-i18n="Your route">Your route</span></span>

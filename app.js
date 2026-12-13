@@ -1203,6 +1203,162 @@ function setMobileTab(tab, scrollToTop = true) {
   if (isMobile && scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function setupMapZoom() {
+  const viewport = $("#map-viewport");
+  const content = $("#map-content");
+  const zoomIn = $("#map-zoom-in");
+  const zoomOut = $("#map-zoom-out");
+  const reset = $("#map-zoom-reset");
+  if (!viewport || !content || !zoomIn || !zoomOut || !reset) return;
+
+  const minimumScale = 1;
+  const maximumScale = 4;
+  let scale = minimumScale;
+  let translateX = 0;
+  let translateY = 0;
+  const pointers = new Map();
+  let pinchStart = null;
+  let dragStart = null;
+  let lastTap = null;
+
+  function clampPan() {
+    const rect = viewport.getBoundingClientRect();
+    const scaledWidth = rect.width * scale;
+    const scaledHeight = rect.height * scale;
+    const minX = Math.min(0, rect.width - scaledWidth);
+    const minY = Math.min(0, rect.height - scaledHeight);
+    translateX = Math.max(minX, Math.min(0, translateX));
+    translateY = Math.max(minY, Math.min(0, translateY));
+  }
+
+  function applyTransform() {
+    clampPan();
+    content.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`;
+    zoomOut.disabled = scale <= minimumScale;
+    zoomIn.disabled = scale >= maximumScale;
+  }
+
+  function zoomAt(nextScale, clientX, clientY) {
+    const rect = viewport.getBoundingClientRect();
+    const pointX = clientX - rect.left;
+    const pointY = clientY - rect.top;
+    const clampedScale = Math.max(minimumScale, Math.min(maximumScale, nextScale));
+    const contentX = (pointX - translateX) / scale;
+    const contentY = (pointY - translateY) / scale;
+    scale = clampedScale;
+    translateX = pointX - contentX * scale;
+    translateY = pointY - contentY * scale;
+    applyTransform();
+  }
+
+  function resetZoom() {
+    scale = minimumScale;
+    translateX = 0;
+    translateY = 0;
+    applyTransform();
+  }
+
+  zoomIn.addEventListener("click", () => {
+    const rect = viewport.getBoundingClientRect();
+    zoomAt(scale + 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  });
+  zoomOut.addEventListener("click", () => {
+    const rect = viewport.getBoundingClientRect();
+    zoomAt(scale - 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  });
+  reset.addEventListener("click", resetZoom);
+
+  viewport.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || event.metaKey) {
+      event.preventDefault();
+      zoomAt(scale * (event.deltaY < 0 ? 1.12 : 0.89), event.clientX, event.clientY);
+    }
+  }, { passive: false });
+
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.button !== undefined && event.button !== 0) return;
+    viewport.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    viewport.classList.add("is-dragging");
+
+    if (pointers.size === 1) {
+      dragStart = { x: event.clientX - translateX, y: event.clientY - translateY };
+    } else if (pointers.size === 2) {
+      const [first, second] = [...pointers.values()];
+      const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
+      pinchStart = {
+        distance: Math.hypot(second.x - first.x, second.y - first.y),
+        scale,
+        midpoint,
+        translateX,
+        translateY,
+      };
+    }
+  });
+
+  viewport.addEventListener("pointermove", (event) => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (pointers.size === 2 && pinchStart) {
+      const [first, second] = [...pointers.values()];
+      const distance = Math.hypot(second.x - first.x, second.y - first.y);
+      const midpoint = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
+      const rect = viewport.getBoundingClientRect();
+      const nextScale = Math.max(minimumScale, Math.min(maximumScale, pinchStart.scale * (distance / pinchStart.distance)));
+      const startPointX = pinchStart.midpoint.x - rect.left;
+      const startPointY = pinchStart.midpoint.y - rect.top;
+      const contentX = (startPointX - pinchStart.translateX) / pinchStart.scale;
+      const contentY = (startPointY - pinchStart.translateY) / pinchStart.scale;
+      const midpointX = midpoint.x - rect.left;
+      const midpointY = midpoint.y - rect.top;
+      scale = nextScale;
+      translateX = midpointX - contentX * scale;
+      translateY = midpointY - contentY * scale;
+      applyTransform();
+    } else if (pointers.size === 1 && dragStart && scale > minimumScale) {
+      translateX = event.clientX - dragStart.x;
+      translateY = event.clientY - dragStart.y;
+      applyTransform();
+    }
+  });
+
+  function endPointer(event) {
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1) {
+      const remaining = [...pointers.values()][0];
+      dragStart = { x: remaining.x - translateX, y: remaining.y - translateY };
+      pinchStart = null;
+    } else if (pointers.size === 0) {
+      dragStart = null;
+      pinchStart = null;
+      viewport.classList.remove("is-dragging");
+    }
+  }
+
+  viewport.addEventListener("pointerup", endPointer);
+  viewport.addEventListener("pointercancel", endPointer);
+  viewport.addEventListener("dblclick", (event) => {
+    const rect = viewport.getBoundingClientRect();
+    if (scale > minimumScale) resetZoom();
+    else zoomAt(2, event.clientX, event.clientY);
+  });
+  viewport.addEventListener("touchend", (event) => {
+    if (event.changedTouches.length !== 1 || pointers.size > 0) return;
+    const touch = event.changedTouches[0];
+    const now = Date.now();
+    if (lastTap && now - lastTap.time < 320 && Math.hypot(touch.clientX - lastTap.x, touch.clientY - lastTap.y) < 40) {
+      if (scale > minimumScale) resetZoom();
+      else zoomAt(2, touch.clientX, touch.clientY);
+      lastTap = null;
+    } else {
+      lastTap = { time: now, x: touch.clientX, y: touch.clientY };
+    }
+  }, { passive: true });
+  window.addEventListener("resize", applyTransform);
+  applyTransform();
+}
+
 applyLanguage();
 applySavedSettings();
 renderCategories();
@@ -1210,6 +1366,7 @@ setRouteColor(activeRouteColor, false);
 renderAll();
 setMobileTab(activeMobileTab, false);
 setTheme(activeTheme);
+setupMapZoom();
 const floorplanImage = $(".map-floorplan");
 if (floorplanImage.complete && floorplanImage.naturalWidth) {
   buildFloorplanGrid();
