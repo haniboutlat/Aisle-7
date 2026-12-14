@@ -251,21 +251,21 @@ const productNames = {
     avocado: "Rijpe Hass-avocado's", bananas: "Biologische bananen", strawberries: "Zoete aardbeien", spinach: "Babyspinazie",
     milk: "Volle melk", eggs: "Eieren van vrije uitloop", cheddar: "Gerijpte cheddar", yogurt: "Griekse yoghurt",
     sourdough: "Landelijk zuurdesembrood", croissant: "Botercroissants", coffee: "Huisblend koffie", pasta: "Rigatoni",
-    "olive-oil": "Extra vierge olijfolie", tomatoes: "San Marzano-tomaten", sparkling: "Bruiswater", "orange-juice": "Verse sinaasappelsap",
+    "olive-oil": "Extra vierge olijfolie", tomatoes: "San Marzano-tomaten", "tomato-sauce": "Tomatensaus", sparkling: "Bruiswater", "orange-juice": "Verse sinaasappelsap",
     granola: "Honing-amandelgranola", oats: "Havermout", "dark-chocolate": "Pure chocolade", hummus: "Klassieke hummus"
   },
   ar: {
     avocado: "أفوكادو هاس ناضج", bananas: "موز عضوي", strawberries: "فراولة حلوة", spinach: "سبانخ صغيرة",
     milk: "حليب كامل الدسم", eggs: "بيض من دجاج حر", cheddar: "جبن شيدر معتق", yogurt: "زبادي يوناني",
     sourdough: "خبز ساوردو ريفي", croissant: "كرواسون بالزبدة", coffee: "قهوة منزلية", pasta: "معكرونة ريغاتوني",
-    "olive-oil": "زيت زيتون بكر ممتاز", tomatoes: "طماطم سان مارزانو", sparkling: "ماء فوار", "orange-juice": "عصير برتقال طازج",
+    "olive-oil": "زيت زيتون بكر ممتاز", tomatoes: "طماطم سان مارزانو", "tomato-sauce": "صلصة الطماطم", sparkling: "ماء فوار", "orange-juice": "عصير برتقال طازج",
     granola: "جرانولا بالعسل واللوز", oats: "شوفان ملفوف", "dark-chocolate": "لوح شوكولاتة داكنة", hummus: "حمص كلاسيكي"
   },
   pl: {
     avocado: "Dojrzałe awokado Hass", bananas: "Banany ekologiczne", strawberries: "Słodkie truskawki", spinach: "Młody szpinak",
     milk: "Mleko pełne", eggs: "Jaja z wolnego wybiegu", cheddar: "Dojrzały cheddar", yogurt: "Jogurt grecki",
     sourdough: "Wiejski chleb na zakwasie", croissant: "Maślane croissanty", coffee: "Kawa house blend", pasta: "Makaron rigatoni",
-    "olive-oil": "Oliwa z oliwek extra vergine", tomatoes: "Pomidory San Marzano", sparkling: "Woda gazowana", "orange-juice": "Świeży sok pomarańczowy",
+    "olive-oil": "Oliwa z oliwek extra vergine", tomatoes: "Pomidory San Marzano", "tomato-sauce": "Sos pomidorowy", sparkling: "Woda gazowana", "orange-juice": "Świeży sok pomarańczowy",
     granola: "Granola miodowo-migdałowa", oats: "Płatki owsiane", "dark-chocolate": "Gorzka czekolada", hummus: "Klasyczny hummus"
   }
 };
@@ -395,6 +395,7 @@ const products = [
   { id: "pasta", name: "Rigatoni Pasta", brand: "De Cecco · 1 lb", category: "Pantry", price: 2.79, emoji: "🍝", bg: "#f8eddf", x: 985, y: 500 },
   { id: "olive-oil", name: "Extra Virgin Olive Oil", brand: "California Olive Ranch · 500 ml", category: "Pantry", price: 10.49, emoji: "🫒", bg: "#edf2df", x: 1020, y: 550 },
   { id: "tomatoes", name: "San Marzano Tomatoes", brand: "Cento · 28 oz", category: "Pantry", price: 4.29, emoji: "🍅", bg: "#fae9e3", x: 1025, y: 585 },
+  { id: "tomato-sauce", name: "Tomato Sauce", brand: "AH · 500 g", category: "Pantry", price: 1.49, emoji: "🍅", bg: "#fae9e3", x: 1055, y: 585 },
   { id: "sparkling", name: "Sparkling Water", brand: "LaCroix · 8 pack", category: "Drinks", price: 5.99, emoji: "🫧", bg: "#e7f2f4", x: 690, y: 745 },
   { id: "orange-juice", name: "Fresh Orange Juice", brand: "AH · 52 oz", category: "Drinks", price: 5.49, emoji: "🍊", bg: "#f9eedc", x: 670, y: 475 },
   { id: "granola", name: "Honey Almond Granola", brand: "Nature Valley · 11 oz", category: "Breakfast", price: 5.29, emoji: "🥣", bg: "#f5ecdf", x: 1025, y: 620 },
@@ -1208,8 +1209,7 @@ function setupMapZoom() {
   const content = $("#map-content");
   const zoomIn = $("#map-zoom-in");
   const zoomOut = $("#map-zoom-out");
-  const reset = $("#map-zoom-reset");
-  if (!viewport || !content || !zoomIn || !zoomOut || !reset) return;
+  if (!viewport || !content || !zoomIn || !zoomOut) return;
 
   const minimumScale = 1;
   const maximumScale = 4;
@@ -1266,7 +1266,6 @@ function setupMapZoom() {
     const rect = viewport.getBoundingClientRect();
     zoomAt(scale - 0.5, rect.left + rect.width / 2, rect.top + rect.height / 2);
   });
-  reset.addEventListener("click", resetZoom);
 
   viewport.addEventListener("wheel", (event) => {
     if (event.ctrlKey || event.metaKey) {
@@ -1339,7 +1338,6 @@ function setupMapZoom() {
   viewport.addEventListener("pointerup", endPointer);
   viewport.addEventListener("pointercancel", endPointer);
   viewport.addEventListener("dblclick", (event) => {
-    const rect = viewport.getBoundingClientRect();
     if (scale > minimumScale) resetZoom();
     else zoomAt(2, event.clientX, event.clientY);
   });
